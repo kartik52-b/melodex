@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { deleteSetAction } from '@/app/saved/actions'
+import { createShareLinkAction, deleteSetAction } from '@/app/saved/actions'
 import type { SavedSet } from '@/lib/sets/saved-sets'
 import type { LanguageChoice } from '@/types/song'
 
@@ -39,6 +39,24 @@ export function SavedSetCard({ savedSet }: { savedSet: SavedSet }) {
         >
           Open set
         </Link>
+        {savedSet.shareSlug ? (
+          <Link
+            href={`/s/${savedSet.shareSlug}`}
+            className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold text-cream"
+          >
+            Shared link
+          </Link>
+        ) : (
+          <form action={createShareLinkAction}>
+            <input type="hidden" name="setId" value={savedSet.id} />
+            <button
+              type="submit"
+              className="rounded-full border border-white/15 px-5 py-2 text-sm font-semibold text-cream"
+            >
+              Create share link
+            </button>
+          </form>
+        )}
         <form action={deleteSetAction}>
           <input type="hidden" name="setId" value={savedSet.id} />
           <button

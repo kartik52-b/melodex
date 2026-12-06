@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { getSongsByIds, loadSongs } from '@/lib/songs'
-import { createSavedSet, deleteSavedSet, getSignedInUserId } from '@/lib/sets/saved-sets'
+import { createSavedSet, deleteSavedSet, ensureShareSlug, getSignedInUserId } from '@/lib/sets/saved-sets'
 import type { LanguageChoice } from '@/types/song'
 
 export type SaveSetState =
@@ -60,6 +60,20 @@ export async function deleteSetAction(formData: FormData): Promise<void> {
     await deleteSavedSet(setId)
   } catch (error) {
     console.error('[sets] delete failed', error)
+    return
+  }
+
+  revalidatePath('/saved')
+}
+
+export async function createShareLinkAction(formData: FormData): Promise<void> {
+  const setId = readText(formData, 'setId')
+  if (!UUID_PATTERN.test(setId)) return
+
+  try {
+    await ensureShareSlug(setId)
+  } catch (error) {
+    console.error('[sets] share link failed', error)
     return
   }
 
