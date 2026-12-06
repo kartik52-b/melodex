@@ -41,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-background">
       <body
-        className={`${displayFont.variable} ${bodyFont.variable} bg-background font-sans text-foreground antialiased`}
+        className={`${displayFont.variable} ${bodyFont.variable} bg-background pb-36 font-sans text-foreground antialiased`}
       >
         <a
           href="#main"

@@ -1,8 +1,10 @@
 import { MOOD_LABELS, MOOD_ORDER } from '@/lib/moods'
-import { songs } from '@/lib/songs'
+import type { Song } from '@/types/song'
 import { SongRow } from './song-row'
 
-export function SongList() {
+type SongListProps = { songs: Song[] }
+
+export function SongList({ songs }: SongListProps) {
   return (
     <div className="flex flex-col gap-14">
       {MOOD_ORDER.map((mood) => {

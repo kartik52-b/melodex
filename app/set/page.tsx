@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { EmptySet } from '@/components/set/empty-set'
 import { SetView } from '@/components/set/set-view'
 import { parseSetIds } from '@/lib/set/href'
-import { getSongsByIds } from '@/lib/songs'
+import { getSongsByIds, loadSongs } from '@/lib/songs'
 import type { SetMode } from '@/types/set'
 import type { LanguageChoice } from '@/types/song'
 
@@ -25,7 +25,8 @@ function parseMode(value: string | undefined): SetMode {
 
 export default async function SetPage({ searchParams }: SetPageProps) {
   const params = await searchParams
-  const songs = getSongsByIds(parseSetIds(params.ids))
+  const catalog = await loadSongs()
+  const songs = getSongsByIds(catalog, parseSetIds(params.ids))
 
   if (songs.length === 0) {
     return (

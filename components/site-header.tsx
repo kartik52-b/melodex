@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { AccountNav } from '@/components/auth/account-nav'
 
 export function SiteHeader() {
   return (
@@ -7,13 +8,14 @@ export function SiteHeader() {
         <Link href="/" className="font-display text-3xl tracking-wide text-accent transition-opacity hover:opacity-80">
           NAUX
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-6 text-sm text-muted">
+        <nav aria-label="Main" className="flex items-center gap-4 text-sm text-muted sm:gap-6">
           <Link href="/" className="transition-colors hover:text-foreground">
             Home
           </Link>
           <Link href="/songs" className="transition-colors hover:text-foreground">
             Song lists
           </Link>
+          <AccountNav />
         </nav>
       </div>
     </header>

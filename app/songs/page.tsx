@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import { SongList } from '@/components/song-list'
+import { loadSongs } from '@/lib/songs'
 
 export const metadata: Metadata = {
   title: 'Song lists · NAUX',
   description: 'Hindi and Punjabi party, wedding, road trip, and chill songs, grouped by mood.',
 }
 
-export default function SongsPage() {
+export default async function SongsPage() {
+  const songs = await loadSongs()
+
   return (
     <main id="main" className="mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-10 pb-44 md:pt-16">
       <header className="flex flex-col gap-4">
@@ -15,7 +18,7 @@ export default function SongsPage() {
           Every song NAUX can drop into a set, grouped by mood. Press play on any song to hear its hook.
         </p>
       </header>
-      <SongList />
+      <SongList songs={songs} />
     </main>
   )
 }

@@ -1,4 +1,4 @@
-import { matchesLanguage, songs } from '@/lib/songs'
+import { matchesLanguage } from '@/lib/songs'
 import type { Mood, Song } from '@/types/song'
 import type { SetRequest } from '@/types/set'
 
@@ -53,10 +53,10 @@ function scoreSong(song: Song, target: number, mood: Mood, previous: Set<string>
   return score
 }
 
-export function pickBasicSongIds({ room, language, previousIds, shuffle }: SetRequest): string[] {
+export function pickBasicSongIds({ room, language, previousIds, shuffle }: SetRequest, catalog: Song[]): string[] {
   const mood = inferMood(room)
   const curve = mood === 'chill' ? CHILL_CURVE : PARTY_CURVE
-  const pool = songs.filter((song) => matchesLanguage(song, language))
+  const pool = catalog.filter((song) => matchesLanguage(song, language))
   const previous = new Set(previousIds)
   const setSize = Math.min(SET_SIZE, pool.length)
   const picked = new Set<string>()

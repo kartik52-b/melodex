@@ -1,5 +1,5 @@
 import 'server-only'
-import { matchesLanguage, songs } from '@/lib/songs'
+import { matchesLanguage } from '@/lib/songs'
 import type { Song } from '@/types/song'
 import type { SetRequest } from '@/types/set'
 
@@ -78,8 +78,8 @@ function keepValidIds(ids: string[], pool: Song[]): string[] {
   return unique.filter((id) => allowed.has(id)).slice(0, MAX_SET_SIZE)
 }
 
-export async function pickSongIdsWithClaude(request: SetRequest, apiKey: string): Promise<string[]> {
-  const pool = songs.filter((song) => matchesLanguage(song, request.language))
+export async function pickSongIdsWithClaude(request: SetRequest, apiKey: string, catalog: Song[]): Promise<string[]> {
+  const pool = catalog.filter((song) => matchesLanguage(song, request.language))
 
   const response = await fetch(ANTHROPIC_MESSAGES_URL, {
     method: 'POST',
