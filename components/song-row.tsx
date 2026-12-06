@@ -1,7 +1,9 @@
 'use client'
 
 import { Play } from 'lucide-react'
+import { FavouriteButton } from '@/components/library/favourite-button'
 import { Waveform } from '@/components/player/waveform'
+import { recordListen } from '@/lib/library/record-listen'
 import { playbackEngine } from '@/lib/player/playback-engine'
 import { MOOD_LABELS } from '@/lib/moods'
 import { isPlayingStatus, usePlayerStore } from '@/store/player-store'
@@ -17,11 +19,12 @@ export function SongRow({ song, queue, index }: { song: Song; queue: Song[]; ind
       playbackEngine.toggle()
       return
     }
+    recordListen(song.id)
     playbackEngine.playQueue(queue, index)
   }
 
   return (
-    <div className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-3">
+    <div className="grid grid-cols-[2.5rem_1fr_auto_auto] items-center gap-4 py-3">
       <button
         type="button"
         onClick={handlePlay}
@@ -50,6 +53,8 @@ export function SongRow({ song, queue, index }: { song: Song; queue: Song[]; ind
           <dd className="text-muted tabular-nums">Energy {song.energy}/10</dd>
         </div>
       </dl>
+
+      <FavouriteButton songId={song.id} songTitle={song.title} />
     </div>
   )
 }
